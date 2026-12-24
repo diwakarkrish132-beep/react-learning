@@ -1,0 +1,122 @@
+[
+    {
+        "slug": "bella-donovan",
+        "name": "Bella Donovan",
+        "price": 23,
+        "roast": "medium",
+        "type": "blend",
+        "origin": "Ethiopia, Sumatra",
+        "notes": ["raspberry", "chocolate", "molasses"],
+        "description": "Our most popular blend, built for comfort.",
+        "image": "/images/coffee-1.webp",
+        "inStock": true
+    },
+    {
+        "slug": "giant-steps",
+        "name": "Giant Steps",
+        "price": 21,
+        "roast": "dark",
+        "type": "blend",
+        "origin": "Colombia, Guatemala",
+        "notes": ["cocoa", "toasted nut", "brown sugar"],
+        "description": "A rich, bold blend with a smooth and sweet finish.",
+        "image": "/images/coffee-2.webp",
+        "inStock": true
+    },
+    {
+        "slug": "three-africas",
+        "name": "Three Africas",
+        "price": 24,
+        "roast": "light",
+        "type": "blend",
+        "origin": "Ethiopia, Kenya, Rwanda",
+        "notes": ["berry", "lemon", "black tea"],
+        "description": "A bright, fruity blend from three African origins.",
+        "image": "/images/coffee-3.webp",
+        "inStock": true
+    },
+    {
+        "slug": "hayes-valley-espresso",
+        "name": "Hayes Valley Espresso",
+        "price": 22,
+        "roast": "dark",
+        "type": "blend",
+        "origin": "Brazil, Indonesia",
+        "notes": ["dark chocolate", "caramel", "spice"],
+        "description": "Made for espresso, bold and syrupy with a long finish.",
+        "image": "/images/coffee-4.webp",
+        "inStock": true
+    },
+    {
+        "slug": "single-origin-ethiopia",
+        "name": "Single Origin Ethiopia",
+        "price": 28,
+        "roast": "light",
+        "type": "single origin",
+        "origin": "Yirgacheffe, Ethiopia",
+        "notes": ["blueberry", "jasmine", "honey"],
+        "description": "Floral and juicy, grown at high altitude in Yirgacheffe.",
+        "image": "/images/coffee-5.webp",
+        "inStock": true
+    },
+    {
+        "slug": "single-origin-colombia",
+        "name": "Single Origin Colombia",
+        "price": 25,
+        "roast": "medium",
+        "type": "single origin",
+        "origin": "Huila, Colombia",
+        "notes": ["red apple", "caramel", "almond"],
+        "description": "Balanced and sweet, a great everyday cup.",
+        "image": "/images/coffee-6.webp",
+        "inStock": true
+    },
+    {
+        "slug": "decaf-noir",
+        "name": "Decaf Noir",
+        "price": 22,
+        "roast": "dark",
+        "type": "blend",
+        "origin": "Peru, Mexico",
+        "notes": ["dark chocolate", "roasted almond", "smoke"],
+        "description": "Full-bodied decaf with all the flavor and none of the buzz.",
+        "image": "/images/coffee-7.jpg",
+        "inStock": false
+    },
+    {
+        "slug": "winter-blend",
+        "name": "Winter Blend",
+        "price": 26,
+        "roast": "medium",
+        "type": "blend",
+        "origin": "Costa Rica, Sumatra",
+        "notes": ["baking spice", "cherry", "cocoa"],
+        "description": "A cozy seasonal blend, warm and slightly spicy.",
+        "image": "/images/coffee-8.webp",
+        "inStock": true
+    },
+    {
+        "slug": "bright-side",
+        "name": "Bright Side",
+        "price": 27,
+        "roast": "light",
+        "type": "single origin",
+        "origin": "Nyeri, Kenya",
+        "notes": ["grapefruit", "blackcurrant", "sugarcane"],
+        "description": "Lively and crisp with a clean, juicy acidity.",
+        "image": "/images/coffee-9.avif",
+        "inStock": true
+    },
+    {
+        "slug": "night-light",
+        "name": "Night Light",
+        "price": 20,
+        "roast": "dark",
+        "type": "blend",
+        "origin": "Brazil, Sumatra",
+        "notes": ["molasses", "walnut", "bittersweet chocolate"],
+        "description": "A deep, low-acid evening roast, smooth and comforting.",
+        "image": "/images/coffee-10.webp",
+        "inStock": true
+    }
+]

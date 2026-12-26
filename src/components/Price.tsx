@@ -1,7 +1,11 @@
 type PriceProps = {
-    amount:number;
+  amount: number;
 };
 
-export default function Price({amount} : PriceProps){
-    return <span className = "price">${amount}</span>; 
+export default function Price({ amount }: PriceProps) {
+  return (
+    <span className="text-lg font-semibold text-coffee-950">
+      ${amount.toFixed(2)}
+    </span>
+  );
 }

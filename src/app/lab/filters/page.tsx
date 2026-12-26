@@ -152,7 +152,7 @@ export default function FiltersPage() {
         >
           {visibleProducts.map((product) => (
             <article
-              key={product.id}
+              key={product.slug}
               style={{
                 border: "1px solid #ddd",
                 borderRadius: "8px",

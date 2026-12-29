@@ -1,34 +1,19 @@
-
 "use client";
 
-import { useEffect, useState } from "react";
-import productsData from "@/data/products.json";
-import {
-  applyFilters,
-  type Product,
-  type FilterOptions,
-} from "@/lib/filters";
+import { useState } from "react";
+import ProductGrid from "@/components/ProductGrid";
+import type { Products } from "@/data/types";
+import { applyFilters, type FilterOptions } from "@/lib/filters";
+import { useDebouncedValue } from "@/lib/useDebouncedValue";
 
-// Custom debounce hook
-function useDebouncedValue<T>(value: T, delay: number): T {
-  const [debouncedValue, setDebouncedValue] = useState(value);
+type ShopFiltersProps = {
+  products: Products[];
+};
 
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setDebouncedValue(value);
-    }, delay);
 
-    return () => {
-      clearTimeout(timer);
-    };
-  }, [value, delay]);
+export default function ShopFilters({ products }: ShopFiltersProps) {
 
-  return debouncedValue;
-}
-
-const products = productsData as Products[];
-
-export default function FiltersPage() {
+    
   // 1. Filter states
   const [roast, setRoast] = useState("all");
   const [type, setType] = useState("all");
@@ -56,8 +41,8 @@ export default function FiltersPage() {
   }
 
   return (
-    <main style={{ padding: "32px", maxWidth: "1000px", margin: "auto" }}>
-      <h1>Coffee Filters Lab</h1>
+    <div className="mx-auto max-w-7xl p-8">
+      <h1>Shop Coffee</h1>
 
       {/* Search */}
       <input
@@ -65,11 +50,11 @@ export default function FiltersPage() {
         placeholder="Search coffees..."
         value={query}
         onChange={(e) => setQuery(e.target.value)}
-        style={{ padding: "10px", width: "100%", marginBottom: "20px" }}
+        className="mb-5 w-full p-2.5"
       />
 
       {/* Roast buttons */}
-      <section style={{ marginBottom: "20px" }}>
+      <section className="mb-5">
         <h3>Roast</h3>
 
         {["all", "light", "medium", "dark"].map((item) => (
@@ -77,14 +62,9 @@ export default function FiltersPage() {
             key={item}
             type="button"
             onClick={() => setRoast(item)}
-            style={{
-              padding: "10px 16px",
-              marginRight: "8px",
-              background: roast === item ? "#333" : "#eee",
-              color: roast === item ? "#fff" : "#333",
-              border: "none",
-              cursor: "pointer",
-            }}
+            className={`mr-2 px-4 py-2.5 ${
+              roast === item ? "bg-[#333] text-white" : "bg-[#eee] text-[#333]"
+            }`}
           >
             {item === "all"
               ? "All"
@@ -94,7 +74,7 @@ export default function FiltersPage() {
       </section>
 
       {/* Type buttons */}
-      <section style={{ marginBottom: "20px" }}>
+      <section className="mb-5">
         <h3>Type</h3>
 
         {["all", "blend", "single origin"].map((item) => (
@@ -102,14 +82,9 @@ export default function FiltersPage() {
             key={item}
             type="button"
             onClick={() => setType(item)}
-            style={{
-              padding: "10px 16px",
-              marginRight: "8px",
-              background: type === item ? "#333" : "#eee",
-              color: type === item ? "#fff" : "#333",
-              border: "none",
-              cursor: "pointer",
-            }}
+            className={`mr-2 px-4 py-2.5 ${
+              type === item ? "bg-[#333] text-white" : "bg-[#eee] text-[#333]"
+            }`}
           >
             {item === "all"
               ? "All"
@@ -119,7 +94,7 @@ export default function FiltersPage() {
       </section>
 
       {/* Sort dropdown */}
-      <section style={{ marginBottom: "20px" }}>
+      <section className="mb-5">
         <label htmlFor="sort">Sort by: </label>
 
         <select
@@ -143,42 +118,10 @@ export default function FiltersPage() {
 
       {/* Products */}
       {visibleProducts.length > 0 ? (
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
-            gap: "20px",
-          }}
-        >
-          {visibleProducts.map((product) => (
-            <article
-              key={product.slug}
-              style={{
-                border: "1px solid #ddd",
-                borderRadius: "8px",
-                padding: "16px",
-              }}
-            >
-              <img
-                src={product.image}
-                alt={product.name}
-                style={{
-                  width: "100%",
-                  height: "160px",
-                  objectFit: "cover",
-                }}
-              />
-
-              <h3>{product.name}</h3>
-              <p>Roast: {product.roast}</p>
-              <p>Type: {product.type}</p>
-              <p>Price: ${product.price}</p>
-            </article>
-          ))}
-        </div>
+        <ProductGrid products={visibleProducts} />
       ) : (
         // Empty state
-        <div style={{ textAlign: "center", padding: "30px" }}>
+        <div className="p-[30px] text-center">
           <h2>No coffees found!</h2>
           <p>Try changing your filters or search.</p>
 
@@ -187,6 +130,6 @@ export default function FiltersPage() {
           </button>
         </div>
       )}
-    </main>
+    </div>
   );
 }

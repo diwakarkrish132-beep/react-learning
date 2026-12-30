@@ -52,13 +52,75 @@ export default async function ProductPage({
 
         <AddToCartPanel
           key={product.slug}
-          name={product.name}
+          slug={product.slug}
           inStock={product.inStock}
         />
       </div>
     </div>
   );
 }
+
+// import { notFound } from "next/navigation";
+// import AddToCartPanel from "@/components/AddToCartPanel";
+// import Price from "@/components/Price";
+// import Tag from "@/components/Tag";
+// import { getProduct, getProducts } from "@/data/products";
+
+// export const dynamicParams = false;
+
+// export function generateStaticParams() {
+//   return getProducts().map((product) => ({ slug: product.slug }));
+// }
+
+// export default async function ProductPage({
+//   params,
+// }: {
+//   params: Promise<{ slug: string }>;
+// }) {
+//   const { slug } = await params;
+//   const product = getProduct(slug);
+
+//   if (!product) {
+//     notFound();
+//   }
+
+//   return (
+//     <div className="mx-auto grid max-w-7xl gap-10 px-6 py-16 md:grid-cols-2">
+//       <img
+//         src={product.image}
+//         alt={product.name}
+//         className="aspect-square w-full rounded-lg bg-cream-100 object-cover"
+//       />
+
+//       <div>
+//         <h1 className="mb-4 text-4xl font-semibold text-coffee-950">
+//           {product.name}
+//         </h1>
+
+//         <div className="mb-6 flex flex-wrap gap-2">
+//           <Tag label={product.roast} />
+//           <Tag label={product.type} />
+//         </div>
+
+//         <p className="mb-3 text-coffee-700">Origin: {product.origin}</p>
+//         <p className="mb-6 text-coffee-700">
+//           Tasting notes: {product.notes.join(", ")}
+//         </p>
+//         <p className="mb-6 leading-8 text-coffee-700">{product.description}</p>
+
+//         <div className="mb-6">
+//           <Price amount={product.price} />
+//         </div>
+
+//         <AddToCartPanel
+//           key={product.slug}
+//           name={product.name}
+//           inStock={product.inStock}
+//         />
+//       </div>
+//     </div>
+//   );
+// }
 // import { Suspense } from "react";
 
 // async function Slug({ params }: { params: Promise<{ slug: string }> }) {

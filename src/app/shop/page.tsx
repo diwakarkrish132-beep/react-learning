@@ -1,7 +1,13 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import ProductGrid from "@/components/ProductGrid";
 import ShopFilters from "@/components/ShopFilters";
 import { getProducts } from "@/data/products";
+
+export const metadata: Metadata = {
+  title: "Shop",
+  description: "Browse all our coffees and filter them by roast and type.",
+};
 
 export default function ShopPage() {
   const products = getProducts();
@@ -18,6 +24,27 @@ export default function ShopPage() {
     </Suspense>
   );
 }
+
+// import { Suspense } from "react";
+// import ProductGrid from "@/components/ProductGrid";
+// import ShopFilters from "@/components/ShopFilters";
+// import { getProducts } from "@/data/products";
+
+// export default function ShopPage() {
+//   const products = getProducts();
+
+//   return (
+//     <Suspense
+//       fallback={
+//         <div className="mx-auto max-w-7xl p-8">
+//           <ProductGrid products={products} />
+//         </div>
+//       }
+//     >
+//       <ShopFilters products={products} />
+//     </Suspense>
+//   );
+// }
 
 // import ShopFilters from "@/components/ShopFilters";
 // import { getProducts } from "@/data/products";
